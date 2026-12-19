@@ -1,0 +1,13 @@
+WSC DATA EDITOR PRO
+
+APP WEB INSTALAVEL (PWA)
+1. Extraia o ZIP.
+2. Hospede a pasta em um site HTTPS para instalar como aplicativo, ou abra index.html para testar no navegador.
+3. No Android, abra o endereço hospedado no Chrome e use Adicionar à tela inicial/Instalar.
+
+O editor salva projetos no armazenamento local do navegador e exporta pack.yaml, my-steps.yaml e JSON do projeto.
+As imagens são baixadas individualmente nesta primeira versão.
+
+IMPORTANTE
+O DataPackStudio oficial usa seu servidor para construir e certificar os pacotes. Este app não tem integração oficial com esse servidor, não valida a semântica completa do jogo, não testa dentro do jogo e não publica pacotes. Use o DataPackStudio oficial para Check, Test in the game, Validate pack e Publish.
+Confira os argumentos e IDs no manual oficial antes de enviar.
