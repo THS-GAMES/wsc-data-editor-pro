@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a2d"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#071a2d">
 <title>WSC Data Editor Pro</title>
 <style>
 :root{--bg:#071321;--panel:#10243a;--panel2:#142d47;--line:#25425f;--txt:#eef6ff;--muted:#9cb2c9;--blue:#2c8cff;--cyan:#32d4cf;--red:#ff647c}
@@ -17,7 +17,7 @@ h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 10px;font-size:16px}.section{mar
 @media(max-width:760px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;gap:5px;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav button{white-space:nowrap;width:auto;font-size:12px;padding:9px}main{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:10px}.hero h1{font-size:21px}}
 </style></head>
 <body>
-<header><div><div class="brand">WSC <span>DATA EDITOR PRO</span></div><div class="sub">Editor visual de Data Packs • Projeto local</div></div><div class="actions" style="margin:0"><button id="saveBtn">Salvar</button><button class="primary" id="exportBtn">Exportar YAML</button></div></header>
+<header><div><div class="brand">WSC <span>DATA EDITOR PRO</span></div><div class="sub">Site editor de Data Packs • Google Chrome</div></div><div class="actions" style="margin:0"><button id="saveBtn">Salvar</button><button class="primary" id="exportBtn">Exportar YAML</button></div></header>
 <div class="layout">
 <nav id="nav">
 <button class="active" data-page="home">⌂ Início</button>
@@ -29,14 +29,15 @@ h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 10px;font-size:16px}.section{mar
 <button data-page="transitions">⇄ Transições</button>
 <button data-page="extras">✚ Extras</button>
 <button data-page="images">▧ Imagens</button>
+<button data-page="extract">📦 Extrair downloads</button>
 <button data-page="output">⇩ Exportação</button>
 </nav>
 <main>
 <section id="home" class="page">
-<div class="hero"><h1>Crie seu próximo Data Pack.</h1><div class="muted">Monte clubes, elencos, campeonatos e regras usando formulários. O editor gera arquivos YAML para o fluxo do DataPackStudio.</div><div class="actions"><button class="primary" onclick="showPage('project')">Configurar projeto</button><button onclick="showPage('clubs')">Adicionar clube</button></div></div>
+<div class="hero"><h1>Crie e organize seu Data Pack.</h1><div class="muted">Monte clubes, elencos, campeonatos e regras usando formulários. O editor gera arquivos YAML para o fluxo do DataPackStudio.</div><div class="actions"><button class="primary" onclick="showPage('project')">Configurar projeto</button><button onclick="showPage('clubs')">Adicionar clube</button></div></div>
 <div class="stats"><div class="stat"><b id="nclubs">0</b><span>Clubes novos/alterados</span></div><div class="stat"><b id="nplayers">0</b><span>Jogadores</span></div><div class="stat"><b id="ncomps">0</b><span>Competições</span></div><div class="stat"><b id="nsteps">0</b><span>Etapas geradas</span></div></div>
 <div class="grid"><div class="card"><h3>Comece pelo projeto</h3><p class="muted">Defina ID, nome, autor, template e ponto de partida do pacote.</p><button onclick="showPage('project')">Abrir configurações</button></div><div class="card"><h3>Editor visual</h3><p class="muted">Adicione dados. Cada ação cria uma etapa YAML compatível com o formato documentado.</p><button onclick="showPage('clubs')">Abrir clubes</button></div></div>
-<div class="notice warning" style="margin-top:15px">Atenção: este app gera e organiza os arquivos do projeto. A validação oficial, o teste no jogo, o código de validação, a certificação e a publicação ainda precisam ser feitos pelo DataPackStudio/servidor oficial.</div>
+<div class="notice warning" style="margin-top:15px">Atenção: este site gera e organiza os arquivos do projeto. A validação oficial, o teste no jogo, o código de validação, a certificação e a publicação ainda precisam ser feitos pelo DataPackStudio/servidor oficial.</div>
 </section>
 <section id="project" class="page hidden"><h2>Configurações do Data Pack</h2><div class="grid">
 <div class="field"><label>ID registrado do pacote</label><input id="packid" value="meu-data-pack" placeholder="ex: brasil-ligas"></div>
@@ -87,6 +88,13 @@ h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 10px;font-size:16px}.section{mar
 <section id="extras" class="page hidden"><h2>Extras: treinadores, rivalidades, estádios e troféus</h2><div class="tabs"><button onclick="extraMode('coach')">Treinador</button><button onclick="extraMode('rival')">Rivalidade</button><button onclick="extraMode('stadium')">Estádio</button><button onclick="extraMode('trophy')">Troféus</button><button onclick="extraMode('remove')">Remoções</button></div>
 <div id="extraForm"></div><div class="actions"><button class="primary" onclick="addExtra()">Adicionar etapa</button></div><div class="section"><div id="extraList" class="list"></div></div></section>
 <section id="images" class="page hidden"><h2>Biblioteca de imagens</h2><div class="notice">Adicione PNG ou WebP. O nome do arquivo deve corresponder ao ID e à pasta esperada pelo jogo, por exemplo club_logos/96001.webp ou trophy_images/370.webp. As imagens ficam guardadas no navegador durante esta sessão; baixe-as individualmente.</div><div class="field"><label>Tipo de imagem</label><select id="imgType"><option value="club_logos">Escudo de clube</option><option value="competition_logos">Logo de competição</option><option value="trophy_images">Imagem de troféu</option><option value="adboards/generic">Publicidade genérica</option></select></div><div class="field"><label>ID ou nome do arquivo (sem extensão)</label><input id="imgId" placeholder="96001"></div><div class="field"><label>Selecionar imagem PNG/WebP</label><input id="imgFile" type="file" accept="image/png,image/webp"></div><div class="actions"><button class="primary" onclick="addImage()">Adicionar imagem</button></div><div id="imageList" class="list section"></div></section>
+<section id="extract" class="page hidden"><h2>Extrair downloads / arquivos ZIP</h2>
+<div class="notice">Selecione um arquivo ZIP baixado no seu celular ou computador. O editor lista o conteúdo e permite baixar arquivos individualmente ou gerar um novo ZIP com os arquivos extraídos. A extração acontece localmente no navegador.</div>
+<div class="field"><label>Selecionar arquivo ZIP baixado</label><input type="file" id="archiveFile" accept=".zip,application/zip,application/x-zip-compressed"></div>
+<div class="actions"><button class="primary" id="extractBtn" type="button">Extrair arquivo</button><button id="downloadExtractedZip" type="button" disabled>Baixar tudo em ZIP</button><button id="clearExtracted" type="button">Limpar lista</button></div>
+<div id="archiveStatus" class="notice section">Nenhum arquivo selecionado.</div>
+<div id="archiveFiles" class="list section"><div class="empty">Os arquivos extraídos aparecerão aqui.</div></div>
+</section>
 <section id="output" class="page hidden"><h2>Exportar projeto</h2><div class="notice warning">O arquivo gerado é um projeto-fonte para abrir no fluxo DataPackStudio. O site não tem acesso à conta/token do estúdio e não consegue certificar ou publicar diretamente.</div><div class="actions"><button class="primary" onclick="renderOutput()">Gerar prévia YAML</button><button onclick="downloadText('pack.yaml',packYaml())">Baixar pack.yaml</button><button onclick="downloadText('my-steps.yaml',stepsYaml())">Baixar my-steps.yaml</button><button onclick="downloadText('README.txt',readme())">Baixar instruções</button><button onclick="downloadProject()">Baixar projeto JSON</button></div><h3 style="margin-top:20px">pack.yaml</h3><pre class="code" id="packPreview"></pre><h3>my-steps.yaml</h3><pre class="code" id="stepsPreview"></pre><div class="section"><h3>Importar projeto salvo</h3><input type="file" id="importFile" accept=".json,application/json"><button onclick="importProject()">Importar JSON</button></div></section>
 </main></div>
 <script>
@@ -125,7 +133,73 @@ function readme(){return `WSC DATA EDITOR PRO\\n\\n1. Abra o DataPackStudio no W
 function downloadProject(){saveProject();downloadText('wsc-project.json',JSON.stringify(state,null,2))}
 function importProject(){let f=$('importFile').files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.project||!Array.isArray(x.steps))throw 0;state.project=x.project;state.steps=x.steps;state.images=x.images||[];saveLocal();loadLocal();alert('Projeto importado.')}catch(e){alert('Arquivo JSON inválido.')}};r.readAsText(f)}
 $('saveBtn').onclick=()=>{saveProject();saveLocal();alert('Projeto salvo neste navegador.')};$('exportBtn').onclick=()=>showPage('output');
+
+// Leitor ZIP local: suporta arquivos armazenados (0) e Deflate (8).
+let extractedFiles=[];
+const zipU16=(v,o)=>v.getUint16(o,true), zipU32=(v,o)=>v.getUint32(o,true);
+async function unzipLocal(file){
+ const buf=await file.arrayBuffer(), dv=new DataView(buf), bytes=new Uint8Array(buf);
+ let eocd=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(zipU32(dv,i)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error('Este arquivo não parece ser um ZIP válido ou usa um formato ZIP não suportado.');
+ const count=zipU16(dv,eocd+10), cdOffset=zipU32(dv,eocd+16);
+ let off=cdOffset, out=[];
+ const decoder=new TextDecoder();
+ for(let n=0;n<count;n++){
+  if(zipU32(dv,off)!==0x02014b50)throw new Error('Estrutura ZIP inválida.');
+  const method=zipU16(dv,off+10), csize=zipU32(dv,off+20), nlen=zipU16(dv,off+28), elen=zipU16(dv,off+30), clen=zipU16(dv,off+32), lhoff=zipU32(dv,off+42);
+  const name=decoder.decode(bytes.slice(off+46,off+46+nlen));
+  off+=46+nlen+elen+clen;
+  if(name.endsWith('/'))continue;
+  if(zipU32(dv,lhoff)!==0x04034b50)throw new Error('Cabeçalho de arquivo ZIP inválido: '+name);
+  const ln=zipU16(dv,lhoff+26), le=zipU16(dv,lhoff+28), start=lhoff+30+ln+le;
+  const compressed=bytes.slice(start,start+csize);
+  let data;
+  if(method===0)data=compressed;
+  else if(method===8){
+   if(typeof DecompressionStream==='undefined')throw new Error('Seu navegador não oferece suporte à extração deste ZIP. Atualize o Chrome.');
+   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   data=new Uint8Array(await new Response(stream).arrayBuffer());
+  } else throw new Error('Método de compactação não suportado ('+method+') no arquivo '+name);
+  out.push({name,data});
+ }
+ return out;
+}
+function crc32(bytes){let c=~0;for(let b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (~c)>>>0}
+function makeZip(files){
+ const enc=new TextEncoder(), locals=[], centrals=[];let offset=0;
+ const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+ for(const f of files){
+  const name=enc.encode(f.name), data=f.data, crc=crc32(data);
+  const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name,...data]);
+  locals.push(local);
+  const central=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);
+  centrals.push(central);offset+=local.length;
+ }
+ const cd=centrals.reduce((a,b)=>a+b.length,0), end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cd),...u32(offset),...u16(0)]);
+ return new Blob([...locals,...centrals,end],{type:'application/zip'});
+}
+function renderExtracted(){
+ const box=$('archiveFiles');box.innerHTML='';
+ if(!extractedFiles.length){box.innerHTML='<div class="empty">Nenhum arquivo extraído.</div>';$('downloadExtractedZip').disabled=true;return}
+ $('downloadExtractedZip').disabled=false;
+ extractedFiles.forEach((f,i)=>{
+  const el=document.createElement('div');el.className='item';
+  const info=document.createElement('div');const b=document.createElement('b');b.textContent=f.name;const sm=document.createElement('small');sm.textContent=(f.data.length/1024).toFixed(1)+' KB';info.append(b,sm);
+  const btn=document.createElement('button');btn.textContent='Baixar';btn.onclick=()=>downloadBlob(f.name,new Blob([f.data]));
+  el.append(info,btn);box.append(el);
+ });
+}
+function downloadBlob(name,blob){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name.split('/').pop()||'arquivo';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('extractBtn').onclick=async()=>{
+ const f=$('archiveFile').files[0];if(!f){alert('Selecione um arquivo ZIP baixado primeiro.');return}
+ $('archiveStatus').textContent='Extraindo '+f.name+'…';
+ try{extractedFiles=await unzipLocal(f);renderExtracted();$('archiveStatus').textContent='Extração concluída: '+extractedFiles.length+' arquivo(s) encontrado(s) em '+f.name+'.'}
+ catch(e){$('archiveStatus').textContent='Não foi possível extrair: '+e.message;extractedFiles=[];renderExtracted()}
+};
+$('downloadExtractedZip').onclick=()=>{if(extractedFiles.length)downloadBlob('arquivos-extraidos.zip',makeZip(extractedFiles))};
+$('clearExtracted').onclick=()=>{extractedFiles=[];$('archiveFile').value='';$('archiveStatus').textContent='Lista limpa.';renderExtracted()};
 function initSkills(){['shoot','pass','speed','tackle','gk','stamina','dirtiness'].forEach(k=>{$('skills').innerHTML+=`<div class="field"><label>${k}</label><input id="skill_${k}" type="number" min="1" max="99" placeholder="automático"></div>`})}
 initSkills();extraMode('coach');loadLocal();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
 </script></body></html>
