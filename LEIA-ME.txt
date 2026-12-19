@@ -1,0 +1,12 @@
+WSC DATA EDITOR PRO — SITE PARA GOOGLE CHROME
+
+ATUALIZAÇÃO: IMPORTAÇÃO ZIP E PESQUISA DE JOGADORES
+
+- O painel Exportação agora tem um campo separado para importar Data Pack ZIP (não apenas JSON).
+- O ZIP é extraído no navegador e seus arquivos são listados para conferência; também é possível baixar novamente o pacote.
+- A importação JSON continua separada e serve para projetos salvos do próprio editor.
+- O editor de jogadores agora tem pesquisa instantânea por nome nos jogadores/etapas já listados.
+
+PUBLICAÇÃO: extraia este pacote e envie os arquivos para a raiz do repositório GitHub Pages, substituindo index.html e atualizando os arquivos auxiliares.
+
+LIMITAÇÃO: abrir um ZIP e listar/preservar seus arquivos não significa converter automaticamente todos os CSV/YAML proprietários do WSC em formulários editáveis. A interpretação completa dos formatos internos depende de amostras reais e documentação.
