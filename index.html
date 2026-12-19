@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a2d"><link rel="manifest" href="manifest.webmanifest">
+<title>WSC Data Editor Pro</title>
+<style>
+:root{--bg:#071321;--panel:#10243a;--panel2:#142d47;--line:#25425f;--txt:#eef6ff;--muted:#9cb2c9;--blue:#2c8cff;--cyan:#32d4cf;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#06111e,#0b1e32 60%,#081726);color:var(--txt);font:15px system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#071727ed;border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--cyan)}.sub{font-size:11px;color:var(--muted)}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:10px;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(120deg,#1675df,#1c9bc4);border:0}button.danger{border-color:#77384a;color:#ff9cac}
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 61px)}nav{padding:16px 12px;border-right:1px solid var(--line);background:#091a2a}
+nav button{width:100%;text-align:left;margin:3px 0;background:transparent;border-color:transparent;color:#b8c9da}nav button.active,nav button:hover{background:#173653;border-color:#28547b;color:white}
+main{padding:22px;max-width:1200px;width:100%;margin:auto}.hero{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#123657,#10233a);margin-bottom:18px}.hero h1{margin:0 0 7px;font-size:25px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 10px;font-size:16px}.section{margin:18px 0}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:#b7c9da;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #34516d;background:#081a2b;color:white;font:inherit}.field textarea{min-height:90px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#0b1d30;border:1px solid var(--line);padding:10px 12px;border-radius:10px}.item small{display:block;color:var(--muted)}.pill{font-size:11px;padding:4px 8px;background:#173d5b;border-radius:30px;color:#bcecff}.hidden{display:none!important}.notice{border-left:3px solid var(--cyan);padding:10px 12px;background:#0b2636;color:#cce7f3;border-radius:8px;font-size:13px}.warning{border-left-color:#eab44c;background:#302718}.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#06111d;border:1px solid var(--line);padding:14px;border-radius:12px;font:12px ui-monospace,monospace;color:#bfe4ff;max-height:460px;overflow:auto}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tabs button{font-size:12px;padding:8px 10px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;gap:5px;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav button{white-space:nowrap;width:auto;font-size:12px;padding:9px}main{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:10px}.hero h1{font-size:21px}}
+</style></head>
+<body>
+<header><div><div class="brand">WSC <span>DATA EDITOR PRO</span></div><div class="sub">Editor visual de Data Packs • Projeto local</div></div><div class="actions" style="margin:0"><button id="saveBtn">Salvar</button><button class="primary" id="exportBtn">Exportar YAML</button></div></header>
+<div class="layout">
+<nav id="nav">
+<button class="active" data-page="home">⌂ Início</button>
+<button data-page="project">⚙ Projeto</button>
+<button data-page="clubs">♜ Clubes</button>
+<button data-page="players">⚽ Jogadores</button>
+<button data-page="competitions">🏆 Competições</button>
+<button data-page="stages">▦ Etapas</button>
+<button data-page="transitions">⇄ Transições</button>
+<button data-page="extras">✚ Extras</button>
+<button data-page="images">▧ Imagens</button>
+<button data-page="extract">📦 Extrair downloads</button>
+<button data-page="formats">🧰 Outros formatos</button>
+<button data-page="wscupdate">🆕 WSC 2026.15</button>
+<button data-page="output">⇩ Exportação</button>
+</nav>
+<main>
+<section id="home" class="page">
+<div class="hero"><h1>Crie seu próximo Data Pack.</h1><div class="muted">Monte clubes, elencos, campeonatos e regras usando formulários. O editor gera arquivos YAML para o fluxo do DataPackStudio.</div><div class="actions"><button class="primary" onclick="showPage('project')">Configurar projeto</button><button onclick="showPage('clubs')">Adicionar clube</button></div></div>
+<div class="stats"><div class="stat"><b id="nclubs">0</b><span>Clubes novos/alterados</span></div><div class="stat"><b id="nplayers">0</b><span>Jogadores</span></div><div class="stat"><b id="ncomps">0</b><span>Competições</span></div><div class="stat"><b id="nsteps">0</b><span>Etapas geradas</span></div></div>
+<div class="grid"><div class="card"><h3>Comece pelo projeto</h3><p class="muted">Defina ID, nome, autor, template e ponto de partida do pacote.</p><button onclick="showPage('project')">Abrir configurações</button></div><div class="card"><h3>Editor visual</h3><p class="muted">Adicione dados. Cada ação cria uma etapa YAML compatível com o formato documentado.</p><button onclick="showPage('clubs')">Abrir clubes</button></div></div>
+<div class="notice warning" style="margin-top:15px">Atenção: este app gera e organiza os arquivos do projeto. A validação oficial, o teste no jogo, o código de validação, a certificação e a publicação ainda precisam ser feitos pelo DataPackStudio/servidor oficial.</div>
+</section>
+<section id="project" class="page hidden"><h2>Configurações do Data Pack</h2><div class="grid">
+<div class="field"><label>ID registrado do pacote</label><input id="packid" value="meu-data-pack" placeholder="ex: brasil-ligas"></div>
+<div class="field"><label>Nome exibido</label><input id="packname" value="Meu Data Pack"></div>
+<div class="field"><label>Autor</label><input id="author" value="THS_Games"></div>
+<div class="field"><label>Template</label><select id="template"><option value="default">Default (atual)</option><option value="1998">1998</option><option value="2006">2006</option></select></div>
+<div class="field"><label>Começar a partir de</label><select id="starting"><option value="scratch">Scratch (somente template)</option><option value="community">Data Pack da comunidade (defina o ID abaixo)</option></select></div>
+<div class="field"><label>ID do Data Pack base (opcional)</label><input id="basepack" placeholder="ID do pacote da comunidade"></div>
+<div class="field"><label>Notas</label><textarea id="notes">Criado com WSC Data Editor Pro.</textarea></div>
+<div class="field"><label>Cores da faixa (1 a 8 cores, separadas por vírgula)</label><input id="stripe" placeholder="#123456,#ffffff"></div>
+</div><div class="notice">O ID e o template devem corresponder ao registro feito com o estúdio. O template de um pacote registrado não pode ser trocado livremente no servidor.</div><div class="actions"><button class="primary" onclick="saveProject()">Salvar configurações</button></div></section>
+<section id="clubs" class="page hidden"><h2>Editor de clubes</h2><div class="tabs"><button class="active" onclick="clubMode('add',this)">Adicionar clube</button><button onclick="clubMode('set',this)">Alterar clube existente</button><button onclick="clubMode('move',this)">Mover de liga</button><button onclick="clubMode('remove',this)">Remover clube</button></div>
+<div class="grid">
+<div class="field"><label>País (código de 3 letras)</label><input id="clubCountry" value="BRA" maxlength="3"></div><div class="field"><label>Nome do clube / referência</label><input id="clubName" placeholder="Ex: Clube Exemplo"></div>
+<div class="field"><label>ID (opcional para novo clube)</label><input id="clubId" type="number" placeholder="ex: 96001"></div><div class="field"><label>Estado (obrigatório para novo clube brasileiro)</label><input id="clubState" placeholder="Ex: Pará ou ID do estado"></div>
+<div class="field"><label>OVR do clube (1–99)</label><input id="clubRating" type="number" min="1" max="99" value="65"></div><div class="field"><label>Orçamento</label><input id="clubBudget" type="number" value="1000000"></div>
+<div class="field"><label>Liga para adicionar / destino</label><input id="clubLeague" placeholder="BRA / D1"></div><div class="field"><label>Clube modelo (like)</label><input id="clubLike" placeholder="BRA / Flamengo ou ID"></div>
+<div class="field"><label>Estádio (nome para novo estádio ou ID existente)</label><input id="clubStadium" placeholder="Nome do estádio ou ID"></div><div class="field"><label>Capacidade do estádio</label><input id="clubSeats" type="number" placeholder="20000"></div>
+<div class="field"><label>Ano de fundação</label><input id="clubFounded" type="number" placeholder="1914"></div><div class="field"><label>Tática (1–16)</label><input id="clubTactic" type="number" min="1" max="16" placeholder="4"></div>
+</div><div class="actions"><button class="primary" onclick="addClubStep()">Adicionar etapa</button><button onclick="clearClub()">Limpar</button></div><div class="section"><h3>Etapas de clubes</h3><div id="clubList" class="list"></div></div></section>
+<section id="players" class="page hidden"><h2>Editor de jogadores</h2><div class="grid">
+<div class="field"><label>Clube (ou "free" para agente livre)</label><input id="playerClub" placeholder="BRA / Flamengo ou ID"></div><div class="field"><label>Nome do jogador</label><input id="playerName" placeholder="Nome completo"></div>
+<div class="field"><label>País (código)</label><input id="playerCountry" value="BRA" maxlength="3"></div><div class="field"><label>Data de nascimento</label><input id="playerDob" type="date" value="2000-01-01"></div>
+<div class="field"><label>Posição principal</label><select id="playerRole"><option>GK</option><option>RB</option><option>LB</option><option>CB</option><option>DM</option><option>AM</option><option>LW</option><option>RW</option><option>CF</option></select></div><div class="field"><label>OVR (1–99)</label><input id="playerRating" type="number" min="1" max="99" value="65"></div>
+<div class="field"><label>Potencial (1–99)</label><input id="playerPotential" type="number" min="1" max="99" value="75"></div><div class="field"><label>Número da camisa</label><input id="playerNumber" type="number" placeholder="10"></div>
+<div class="field"><label>ID (opcional para novo jogador)</label><input id="playerId" type="number" placeholder="19410101"></div><div class="field"><label>Segunda posição</label><select id="playerSecond"><option value="">Nenhuma</option><option>GK</option><option>RB</option><option>LB</option><option>CB</option><option>DM</option><option>AM</option><option>LW</option><option>RW</option><option>CF</option></select></div>
+<div class="field"><label>Força da segunda posição (1–99)</label><input id="playerSecondStrength" type="number" value="50"></div><div class="field"><label>Look code (aparência)</label><input id="playerLook" type="number" placeholder="Ex: 41"></div>
+</div><h3>Atributos (opcional)</h3><div class="grid" id="skills"></div><div class="actions"><button class="primary" onclick="addPlayerStep()">Adicionar jogador</button><button onclick="clearPlayer()">Limpar</button></div><div class="section"><h3>🔎 Pesquisa de jogadores</h3><input id="playerSearch" type="search" placeholder="Pesquisar jogador pelo nome..." oninput="searchPlayersLive()"><div id="playerSearchResults" class="list"></div><div id="playerList" class="list"></div></div></section>
+<section id="competitions" class="page hidden"><h2>Competições</h2><div class="grid">
+<div class="field"><label>País (código) ou continente</label><input id="compCountry" value="BRA"></div><div class="field"><label>Código curto único no país</label><input id="compCode" placeholder="C-EXEMPLO"></div>
+<div class="field"><label>Nome</label><input id="compName" placeholder="Campeonato Exemplo"></div><div class="field"><label>Tipo</label><select id="compType"><option>League</option><option>Cup</option><option>SupportersShield</option><option>Friendly</option><option>PreSeasonCup</option></select></div>
+<div class="field"><label>Importância (ligas: 1 = D1)</label><input id="compImportance" type="number" value="1"></div><div class="field"><label>Jogável?</label><select id="compPlayable"><option value="1">Sim</option><option value="0">Não</option></select></div>
+<div class="field"><label>ID (opcional)</label><input id="compId" type="number" placeholder="96050"></div><div class="field"><label>Competição modelo (like)</label><input id="compLike" placeholder="BRA / C-CARIOCA1"></div>
+</div><div class="actions"><button class="primary" onclick="addCompetition()">Adicionar competição</button></div><div class="section"><div id="compList" class="list"></div></div></section>
+<section id="stages" class="page hidden"><h2>Etapas de competição</h2><div class="grid">
+<div class="field"><label>País ou continente</label><input id="stageCountry" value="BRA"></div><div class="field"><label>Código da competição</label><input id="stageComp" placeholder="C-EXEMPLO"></div>
+<div class="field"><label>Nome curto da etapa</label><input id="stageName" placeholder="GRP 1, R1, FNL (vazio para liga simples)"></div><div class="field"><label>Nome completo</label><input id="stageFull" placeholder="Fase de grupos"></div>
+<div class="field"><label>Tipo</label><select id="stageType"><option value="0">Liga / grupos</option><option value="1">Mata-mata</option><option value="3">Fase única (Swiss)</option></select></div><div class="field"><label>ID (opcional)</label><input id="stageId" type="number"></div>
+<div class="field"><label>Grupos</label><input id="stageGroups" type="number" placeholder="1"></div><div class="field"><label>Times</label><input id="stageTeams" type="number" placeholder="20"></div>
+<div class="field"><label>Rodadas (liga/grupo) ou pernas (mata-mata)</label><input id="stageRounds" type="number" placeholder="2"></div><div class="field"><label>Semanas de duração</label><input id="stageDuration" type="number" placeholder="30"></div>
+<div class="field"><label>Etapa modelo (like)</label><input id="stageLike" placeholder="BRA / D1 / (vazio)"></div><div class="field"><label>Última etapa?</label><select id="stageLast"><option value="">Não especificar</option><option value="1">Sim</option></select></div>
+</div><div class="actions"><button class="primary" onclick="addStage()">Adicionar etapa</button></div><div class="section"><div id="stageList" class="list"></div></div></section>
+<section id="transitions" class="page hidden"><h2>Transições / classificação / rebaixamento</h2><div class="grid">
+<div class="field"><label>Etapa de origem</label><input id="trFrom" placeholder="BRA / D1"></div><div class="field"><label>Etapa de destino</label><input id="trTo" placeholder="BRA / CUP / R2"></div>
+<div class="field"><label>Tipo de transição</label><select id="trType"><option>GroupPlace</option><option>AllLeagueClubs</option><option>KnockOutWinner</option><option>KnockOutLoser</option><option>CompetitionWinner</option><option>CompetitionRunnerUp</option><option>PreviousCompetitionWinner</option><option>BestRankedContinentalTeam</option><option>BestRatedTeamFromHostCountry</option></select></div>
+<div class="field"><label>Posições (ex.: 1-4 ou 1,2)</label><input id="trPlaces" placeholder="1-4"></div><div class="field"><label>Informação extra (opcional)</label><input id="trOther" placeholder="Anos anteriores / parâmetros"></div>
+</div><div class="actions"><button class="primary" onclick="addTransition()">Adicionar transição</button></div><div class="section"><div id="transitionList" class="list"></div></div></section>
+<section id="extras" class="page hidden"><h2>Extras: treinadores, rivalidades, estádios e troféus</h2><div class="tabs"><button onclick="extraMode('coach')">Treinador</button><button onclick="extraMode('rival')">Rivalidade</button><button onclick="extraMode('stadium')">Estádio</button><button onclick="extraMode('trophy')">Troféus</button><button onclick="extraMode('remove')">Remoções</button></div>
+<div id="extraForm"></div><div class="actions"><button class="primary" onclick="addExtra()">Adicionar etapa</button></div><div class="section"><div id="extraList" class="list"></div></div></section>
+<section id="images" class="page hidden"><h2>Biblioteca de imagens</h2><div class="notice">Adicione PNG ou WebP. O nome do arquivo deve corresponder ao ID e à pasta esperada pelo jogo, por exemplo club_logos/96001.webp ou trophy_images/370.webp. As imagens ficam guardadas no navegador durante esta sessão; baixe-as individualmente.</div><div class="field"><label>Tipo de imagem</label><select id="imgType"><option value="club_logos">Escudo de clube</option><option value="competition_logos">Logo de competição</option><option value="trophy_images">Imagem de troféu</option><option value="adboards/generic">Publicidade genérica</option></select></div><div class="field"><label>ID ou nome do arquivo (sem extensão)</label><input id="imgId" placeholder="96001"></div><div class="field"><label>Selecionar imagem PNG/WebP</label><input id="imgFile" type="file" accept="image/png,image/webp"></div><div class="actions"><button class="primary" onclick="addImage()">Adicionar imagem</button></div><div id="imageList" class="list section"></div></section>
+<section id="extract" class="page hidden"><h2>Extrair downloads / arquivos ZIP</h2>
+<div class="notice">Selecione um arquivo ZIP baixado no seu celular ou computador. O editor lista o conteúdo e permite baixar arquivos individualmente ou gerar um novo ZIP com os arquivos extraídos. A extração acontece localmente no navegador.</div>
+<div class="field"><label>Selecionar arquivo ZIP baixado</label><input type="file" id="archiveFile" accept=".zip,application/zip,application/x-zip-compressed"></div>
+<div class="actions"><button class="primary" id="extractBtn" type="button">Extrair arquivo</button><button id="downloadExtractedZip" type="button" disabled>Baixar tudo em ZIP</button><button id="clearExtracted" type="button">Limpar lista</button></div>
+<div id="archiveStatus" class="notice section">Nenhum arquivo selecionado.</div>
+<div id="archiveFiles" class="list section"><div class="empty">Os arquivos extraídos aparecerão aqui.</div></div>
+</section>
+
+<section id="formats" class="page hidden">
+<h2>Central de downloads e extração</h2>
+<div class="notice">Escolha um arquivo baixado no celular. ZIP é processado localmente pelo site. Para RAR, 7Z e outros formatos, o site usa o extrator LibArchive carregado do CDN; é necessário estar conectado à internet.</div>
+<div class="card section"><h3>Extrair arquivo baixado</h3>
+<div class="field"><label>Selecionar arquivo</label><input id="anyArchiveFile" type="file" accept=".zip,.rar,.7z,.tar,.gz,.tgz,.bz2,.xz,.iso,.cbz,.epub,.apk,.xapk,.obb,.jar,.docx,.xlsx,.pptx"></div>
+<div class="actions"><button class="primary" id="extractAnyArchive">Abrir / extrair arquivo</button></div>
+<div id="anyArchiveStatus" class="muted">Nenhum arquivo selecionado.</div>
+<div id="anyArchiveFiles" class="list"></div>
+</div>
+<div class="card section"><h3>Formatos e observações</h3><p>Suporte pretendido: ZIP, RAR, 7Z, TAR, TAR.GZ/TGZ, GZIP, BZIP2, XZ e arquivos compactados baseados nesses contêineres. APK/XAPK/OBB são pacotes de instalação/dados, não arquivos de Data Pack WSC; extrair não instala no Chrome.</p><p class="muted">Arquivos muito grandes podem exceder a memória disponível no celular. Alguns arquivos protegidos por senha ou formatos proprietários podem falhar.</p></div>
+</section>
+<section id="wscupdate" class="page hidden">
+<h2>Compatibilidade World Soccer Champs 2026.15</h2>
+<div class="notice">Painel de referência para preparar Data Packs com as novidades anunciadas para a versão 2026.15. A disponibilidade pode variar entre beta e versão pública.</div>
+<div class="grid">
+<div class="card"><h3>Data Packs personalizados</h3><p>Criação de clubes, jogadores e competições completas; troféus personalizados por competição; validação no jogo antes da publicação.</p></div>
+<div class="card"><h3>Brasil 2027</h3><p>Temporada 2027 para novas carreiras no Brasil, seleção inicial de clube filtrada por estado, campeonatos estaduais e moeda Real (R$).</p></div>
+<div class="card"><h3>Simulação moderna</h3><p>Destaques visuais ao simular partidas, passes, dribles, defesas, comemorações e pênaltis. Opções de estilo moderno/clássico, destaques e velocidade.</p></div>
+<div class="card"><h3>Dados de competições</h3><p>O editor deve prever troféus por competição e estrutura completa de ligas e copas, mas os nomes exatos dos campos precisam seguir o template oficial do DataPackStudio.</p></div>
+</div>
+<div class="card section"><h3>Checklist de preparação do pacote</h3>
+<label><input type="checkbox"> Conferir IDs do template</label><br>
+<label><input type="checkbox"> Conferir clubes, jogadores e competições</label><br>
+<label><input type="checkbox"> Preparar imagem de troféu para cada competição</label><br>
+<label><input type="checkbox"> Conferir temporada e divisões do Brasil 2027</label><br>
+<label><input type="checkbox"> Validar o Data Pack no DataPackStudio / jogo</label>
+</div>
+<p class="muted">Não inventamos campos internos: os dados específicos devem ser confirmados no manual e nos templates oficiais.</p>
+</section>
+
+<section id="output" class="page hidden"><h2>Exportar projeto</h2><div class="notice warning">O arquivo gerado é um projeto-fonte para abrir no fluxo DataPackStudio. O site não tem acesso à conta/token do estúdio e não consegue certificar ou publicar diretamente.</div><div class="actions"><button class="primary" onclick="renderOutput()">Gerar prévia YAML</button><button onclick="downloadText('pack.yaml',packYaml())">Baixar pack.yaml</button><button onclick="downloadText('my-steps.yaml',stepsYaml())">Baixar my-steps.yaml</button><button onclick="downloadText('README.txt',readme())">Baixar instruções</button><button onclick="downloadProject()">Baixar projeto JSON</button></div><h3 style="margin-top:20px">pack.yaml</h3><pre class="code" id="packPreview"></pre><h3>my-steps.yaml</h3><pre class="code" id="stepsPreview"></pre><div class="section"><h3>Importar projeto salvo</h3><input type="file" id="importFile" accept=".json,application/json"><button onclick="importProject()">Importar JSON</button></div></section>
+</main></div>
+<script>
+const state={project:{id:'meu-data-pack',name:'Meu Data Pack',author:'THS_Games',template:'default',starting:'scratch',basepack:'',notes:'Criado com WSC Data Editor Pro.',stripe:''},steps:[],images:[]};
+let clubAction='add',extraAction='coach';
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+function esc(s){return String(s??'').replace(/\\/g,'\\\\').replace(/'/g,"''")}
+function yaml(v){if(v===null||v===undefined)return 'null';if(typeof v==='number'||typeof v==='boolean')return String(v);if(Array.isArray(v))return '['+v.map(yaml).join(', ')+']';if(typeof v==='object')return '{ '+Object.entries(v).map(([k,x])=>k+': '+yaml(x)).join(', ')+' }';return "'"+esc(v)+"'"}
+function stepObj(type,obj){const clean={};Object.entries(obj).forEach(([k,v])=>{if(v!==''&&v!==null&&v!==undefined)clean[k]=v});return {[type]:clean}}
+function addStep(obj,desc){state.steps.push({obj,desc});refresh();saveLocal()}
+function stepsYaml(){return 'id: '+yaml(state.project.id)+'\\nsteps:\\n'+(state.steps.length?state.steps.map(s=>'  - '+Object.entries(s.obj).map(([type,args])=>type+': '+yaml(args)).join('\\n    ')).join('\\n'):'  []')+'\\n'}
+function packYaml(){const p=state.project;let out='id: '+yaml(p.id)+'\\nname: '+yaml(p.name)+'\\nauthor: '+yaml(p.author)+'\\nnotes: '+yaml(p.notes)+'\\nimages: images\\n';if(p.stripe)out+='stripeColors: '+yaml(p.stripe.split(',').map(x=>x.trim().replace(/^#/,'')))+'\\n';out+='files:\\n  - my-steps\\n# Template registrado: '+p.template+'\\n# Selecione o ponto de partida no DataPackStudio: Community data packs.\\n';return out}
+function saveProject(){state.project={id:val('packid'),name:val('packname'),author:val('author'),template:val('template'),starting:val('starting'),basepack:val('basepack'),notes:val('notes'),stripe:val('stripe')};saveLocal();alert('Configurações salvas neste navegador.')}
+function saveLocal(){try{localStorage.setItem('wscdep_state',JSON.stringify(state))}catch(e){}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem('wscdep_state'));if(s){state.project=s.project||state.project;state.steps=s.steps||[];state.images=s.images||[]}}catch(e){};Object.entries({packid:'id',packname:'name',author:'author',template:'template',starting:'starting',basepack:'basepack',notes:'notes',stripe:'stripe'}).forEach(([id,k])=>$(id).value=state.project[k]??'');refresh()}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='output')renderOutput()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function addClubStep(){saveProject();let c=val('clubCountry').toUpperCase(),name=val('clubName');if(!name){alert('Informe o nome/referência do clube.');return}let args={country:c,name,rating:+val('clubRating')||65};if(val('clubId'))args.id=+val('clubId');if(val('clubState'))args.state=val('clubState');if(val('clubBudget'))args.budget=+val('clubBudget');if(val('clubLeague'))args.league=val('clubLeague');if(val('clubLike'))args.like=val('clubLike');if(val('clubFounded'))args.founded=+val('clubFounded');if(val('clubTactic'))args.tactic=+val('clubTactic');if(val('clubStadium')){if(/^\d+$/.test(val('clubStadium')))args.stadium=+val('clubStadium');else args.stadium={name:val('clubStadium'),seats:+val('clubSeats')||10000}}let type=clubAction==='add'?'addClub':clubAction==='set'?'setClub':clubAction==='move'?'moveClub':'removeClub';if(type==='moveClub'){args={club:name,to:val('clubLeague')}}if(type==='removeClub'){args={club:name,players:'release'}}addStep(stepObj(type,args),type+' • '+name)}
+function clubMode(mode,btn){clubAction=mode;document.querySelectorAll('#clubs .tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function clearClub(){['clubName','clubId','clubState','clubBudget','clubLeague','clubLike','clubStadium','clubSeats','clubFounded','clubTactic'].forEach(x=>$(x).value='')}
+function addPlayerStep(){let name=val('playerName'),club=val('playerClub');if(!name||!club){alert('Informe jogador e clube (ou free).');return}let a={club,name,country:val('playerCountry').toUpperCase(),DOB:val('playerDob'),role:val('playerRole'),rating:+val('playerRating')||60,potential:+val('playerPotential')||60};[['id','playerId',Number],['number','playerNumber',Number],['secondRole','playerSecond',String],['secondRoleStrength','playerSecondStrength',Number],['look','playerLook',Number]].forEach(([k,id,fn])=>{if(val(id))a[k]=fn(val(id))});let skills={};['shoot','pass','speed','tackle','gk','stamina','dirtiness'].forEach(k=>{let v=val('skill_'+k);if(v)skills[k]=+v});if(Object.keys(skills).length)a.skills=skills;addStep(stepObj('addPlayer',a),'addPlayer • '+name)}
+function clearPlayer(){['playerName','playerId','playerNumber','playerLook','playerSecond'].forEach(x=>$(x).value='')}
+function addCompetition(){let a={country:val('compCountry').toUpperCase(),code:val('compCode'),type:val('compType'),importance:+val('compImportance')||1,playable:+val('compPlayable'),name:val('compName')};if(!a.code||!a.name){alert('Informe código e nome.');return}if(val('compId'))a.id=+val('compId');if(val('compLike'))a.like=val('compLike');addStep(stepObj('addCompetition',a),'addCompetition • '+a.name)}
+function addStage(){let a={country:val('stageCountry').toUpperCase(),competition:val('stageComp'),stage:val('stageName'),type:+val('stageType')};[['id','stageId'],['fullName','stageFull'],['groups','stageGroups'],['teams','stageTeams'],['rounds','stageRounds'],['duration','stageDuration'],['like','stageLike'],['lastStage','stageLast']].forEach(([k,id])=>{if(val(id)!=='')a[k]=['id','groups','teams','rounds','duration','lastStage'].includes(k)?+val(id):val(id)});if(!a.competition){alert('Informe a competição.');return}addStep(stepObj('addStage',a),'addStage • '+a.competition+' / '+a.stage)}
+function addTransition(){let a={from:val('trFrom'),to:val('trTo'),type:val('trType')};if(val('trPlaces'))a.places=val('trPlaces');if(val('trOther'))a.otherInfo=val('trOther');if(!a.from||!a.to){alert('Informe origem e destino.');return}addStep(stepObj('addTransition',a),'addTransition • '+a.from+' → '+a.to)}
+function extraMode(m){extraAction=m;let f=$('extraForm');let forms={coach:`<div class="grid"><div class="field"><label>Nome do treinador</label><input id="exName"></div><div class="field"><label>País</label><input id="exCountry" value="BRA"></div><div class="field"><label>Clube (opcional)</label><input id="exClub"></div><div class="field"><label>OVR geral</label><input id="exOverall" type="number" value="60"></div><div class="field"><label>Nascimento</label><input id="exDob" type="date"></div><div class="field"><label>ID</label><input id="exId" type="number"></div></div>`,rival:`<div class="grid"><div class="field"><label>Clube</label><input id="exClub"></div><div class="field"><label>Rival</label><input id="exRival"></div><div class="field"><label>Tipo (1–3)</label><input id="exType" type="number" value="1"></div></div>`,stadium:`<div class="grid"><div class="field"><label>País</label><input id="exCountry" value="BRA"></div><div class="field"><label>Nome do estádio</label><input id="exName"></div><div class="field"><label>Capacidade</label><input id="exSeats" type="number"></div><div class="field"><label>ID</label><input id="exId" type="number"></div><div class="field"><label>Latitude</label><input id="exLat"></div><div class="field"><label>Longitude</label><input id="exLong"></div></div>`,trophy:`<div class="grid"><div class="field"><label>Clube (ID ou referência)</label><input id="exClub"></div><div class="field"><label>Competição</label><input id="exComp"></div><div class="field"><label>Quantidade de títulos</label><input id="exCount" type="number" value="1"></div></div>`,remove:`<div class="grid"><div class="field"><label>País</label><input id="exCountry" value="BRA"></div><div class="field"><label>Código da competição para remover</label><input id="exComp"></div><div class="field"><label>Destino dos clubes sem liga</label><select id="exClubs"><option>delete</option><option>trim</option><option>keep</option></select></div></div>`};f.innerHTML=forms[m]}
+function addExtra(){let a={},type='';if(extraAction==='coach'){type='addCoach';a={name:val('exName'),country:val('exCountry'),overall:+val('exOverall')||60};if(val('exClub'))a.club=val('exClub');if(val('exDob'))a.DOB=val('exDob');if(val('exId'))a.id=+val('exId')}if(extraAction==='rival'){type='addRival';a={club:val('exClub'),rival:val('exRival'),type:+val('exType')||1}}if(extraAction==='stadium'){type='addStadium';a={country:val('exCountry'),name:val('exName'),seats:+val('exSeats')||0};if(val('exId'))a.id=+val('exId');if(val('exLat'))a.lat=+val('exLat');if(val('exLong'))a.long=+val('exLong')}if(extraAction==='trophy'){type='setTrophies';a={club:val('exClub'),competition:val('exComp'),count:+val('exCount')||1}}if(extraAction==='remove'){type='removeCompetition';a={country:val('exCountry'),code:val('exComp'),clubs:val('exClubs')}}if(Object.values(a).some(v=>v===''||v===undefined)){alert('Preencha os campos obrigatórios.');return}addStep(stepObj(type,a),type)}
+function addImage(){let f=$('imgFile').files[0],id=val('imgId'),type=val('imgType');if(!f||!id){alert('Escolha uma imagem e informe o ID.');return}if(!['image/png','image/webp'].includes(f.type)){alert('Use PNG ou WebP.');return}let r=new FileReader();r.onload=()=>{state.images.push({name:type+'/'+id+'.'+(f.type==='image/png'?'png':'webp'),data:r.result});refresh();saveLocal()};r.readAsDataURL(f)}
+function refresh(){let counts={clubs:0,players:0,comps:0};state.steps.forEach(s=>{let k=Object.keys(s.obj)[0];if(k.toLowerCase().includes('club'))counts.clubs++;if(k.toLowerCase().includes('player'))counts.players++;if(k.toLowerCase().includes('competition'))counts.comps++});$('nclubs').textContent=counts.clubs;$('nplayers').textContent=counts.players;$('ncomps').textContent=counts.comps;$('nsteps').textContent=state.steps.length;const ids=['clubList','playerList','compList','stageList','transitionList','extraList'];ids.forEach(id=>$(id).innerHTML='');state.steps.forEach((s,i)=>{let target= s.desc.startsWith('addClub')||s.desc.startsWith('setClub')||s.desc.startsWith('moveClub')||s.desc.startsWith('removeClub')?'clubList':s.desc.startsWith('addPlayer')?'playerList':s.desc.startsWith('addCompetition')?'compList':s.desc.startsWith('addStage')?'stageList':s.desc.startsWith('addTransition')?'transitionList':'extraList';let el=document.createElement('div');el.className='item';el.innerHTML='<div><b>'+s.desc.replaceAll('<','&lt;')+'</b><small>'+Object.keys(s.obj)[0]+'</small></div><button class="danger" onclick="deleteStep('+i+')">Excluir</button>';$(target).appendChild(el)});if(!state.steps.length)ids.forEach(id=>$(id).innerHTML='<div class="empty">Nenhuma etapa adicionada.</div>');if($('playerSearch')&&$('playerSearch').value)searchPlayersLive();$('imageList').innerHTML=state.images.map((im,i)=>'<div class="item"><span>'+im.name+'</span><button onclick="downloadImage('+i+')">Baixar</button></div>').join('')||'<div class="empty">Nenhuma imagem adicionada.</div>'}
+function deleteStep(i){state.steps.splice(i,1);refresh();saveLocal()}
+function downloadText(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadImage(i){let im=state.images[i],a=document.createElement('a');a.href=im.data;a.download=im.name.split('/').pop();a.click()}
+function renderOutput(){$('packPreview').textContent=packYaml();$('stepsPreview').textContent=stepsYaml()}
+function readme(){return `WSC DATA EDITOR PRO\\n\\n1. Abra o DataPackStudio no Windows.\\n2. Coloque pack.yaml e my-steps.yaml na mesma pasta do pacote.\\n3. Confirme que o ID e template correspondem ao pacote registrado.\\n4. No pack.yaml, ajuste files: para listar my-steps (sem extensão).\\n5. Use Check on the server e corrija os avisos.\\n6. Teste no jogo com DataPack Validator.\\n7. Só depois publique pelo fluxo oficial.\\n\\nEste editor não certifica nem publica o pacote.\\n`}
+function downloadProject(){saveProject();downloadText('wsc-project.json',JSON.stringify(state,null,2))}
+function importProject(){let f=$('importFile').files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.project||!Array.isArray(x.steps))throw 0;state.project=x.project;state.steps=x.steps;state.images=x.images||[];saveLocal();loadLocal();alert('Projeto importado.')}catch(e){alert('Arquivo JSON inválido.')}};r.readAsText(f)}
+$('saveBtn').onclick=()=>{saveProject();saveLocal();alert('Projeto salvo neste navegador.')};$('exportBtn').onclick=()=>showPage('output');
+
+// Leitor ZIP local: suporta arquivos armazenados (0) e Deflate (8).
+let extractedFiles=[];
+const zipU16=(v,o)=>v.getUint16(o,true), zipU32=(v,o)=>v.getUint32(o,true);
+async function unzipLocal(file){
+ const buf=await file.arrayBuffer(), dv=new DataView(buf), bytes=new Uint8Array(buf);
+ let eocd=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(zipU32(dv,i)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error('Este arquivo não parece ser um ZIP válido ou usa um formato ZIP não suportado.');
+ const count=zipU16(dv,eocd+10), cdOffset=zipU32(dv,eocd+16);
+ let off=cdOffset, out=[];
+ const decoder=new TextDecoder();
+ for(let n=0;n<count;n++){
+  if(zipU32(dv,off)!==0x02014b50)throw new Error('Estrutura ZIP inválida.');
+  const method=zipU16(dv,off+10), csize=zipU32(dv,off+20), nlen=zipU16(dv,off+28), elen=zipU16(dv,off+30), clen=zipU16(dv,off+32), lhoff=zipU32(dv,off+42);
+  const name=decoder.decode(bytes.slice(off+46,off+46+nlen));
+  off+=46+nlen+elen+clen;
+  if(name.endsWith('/'))continue;
+  if(zipU32(dv,lhoff)!==0x04034b50)throw new Error('Cabeçalho de arquivo ZIP inválido: '+name);
+  const ln=zipU16(dv,lhoff+26), le=zipU16(dv,lhoff+28), start=lhoff+30+ln+le;
+  const compressed=bytes.slice(start,start+csize);
+  let data;
+  if(method===0)data=compressed;
+  else if(method===8){
+   if(typeof DecompressionStream==='undefined')throw new Error('Seu navegador não oferece suporte à extração deste ZIP. Atualize o Chrome.');
+   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   data=new Uint8Array(await new Response(stream).arrayBuffer());
+  } else throw new Error('Método de compactação não suportado ('+method+') no arquivo '+name);
+  out.push({name,data});
+ }
+ return out;
+}
+function crc32(bytes){let c=~0;for(let b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (~c)>>>0}
+function makeZip(files){
+ const enc=new TextEncoder(), locals=[], centrals=[];let offset=0;
+ const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+ for(const f of files){
+  const name=enc.encode(f.name), data=f.data, crc=crc32(data);
+  const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name,...data]);
+  locals.push(local);
+  const central=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);
+  centrals.push(central);offset+=local.length;
+ }
+ const cd=centrals.reduce((a,b)=>a+b.length,0), end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cd),...u32(offset),...u16(0)]);
+ return new Blob([...locals,...centrals,end],{type:'application/zip'});
+}
+function renderExtracted(){
+ const box=$('archiveFiles');box.innerHTML='';
+ if(!extractedFiles.length){box.innerHTML='<div class="empty">Nenhum arquivo extraído.</div>';$('downloadExtractedZip').disabled=true;return}
+ $('downloadExtractedZip').disabled=false;
+ extractedFiles.forEach((f,i)=>{
+  const el=document.createElement('div');el.className='item';
+  const info=document.createElement('div');const b=document.createElement('b');b.textContent=f.name;const sm=document.createElement('small');sm.textContent=(f.data.length/1024).toFixed(1)+' KB';info.append(b,sm);
+  const btn=document.createElement('button');btn.textContent='Baixar';btn.onclick=()=>downloadBlob(f.name,new Blob([f.data]));
+  el.append(info,btn);box.append(el);
+ });
+}
+function downloadBlob(name,blob){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name.split('/').pop()||'arquivo';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('extractBtn').onclick=async()=>{
+ const f=$('archiveFile').files[0];if(!f){alert('Selecione um arquivo ZIP baixado primeiro.');return}
+ $('archiveStatus').textContent='Extraindo '+f.name+'…';
+ try{extractedFiles=await unzipLocal(f);renderExtracted();$('archiveStatus').textContent='Extração concluída: '+extractedFiles.length+' arquivo(s) encontrado(s) em '+f.name+'.'}
+ catch(e){$('archiveStatus').textContent='Não foi possível extrair: '+e.message;extractedFiles=[];renderExtracted()}
+};
+$('downloadExtractedZip').onclick=()=>{if(extractedFiles.length)downloadBlob('arquivos-extraidos.zip',makeZip(extractedFiles))};
+$('clearExtracted').onclick=()=>{extractedFiles=[];$('archiveFile').value='';$('archiveStatus').textContent='Lista limpa.';renderExtracted()};
+function initSkills(){['shoot','pass','speed','tackle','gk','stamina','dirtiness'].forEach(k=>{$('skills').innerHTML+=`<div class="field"><label>${k}</label><input id="skill_${k}" type="number" min="1" max="99" placeholder="automático"></div>`})}
+
+function searchPlayersLive(){
+ const q=($('playerSearch').value||'').trim().toLocaleLowerCase('pt-BR');
+ const box=$('playerSearchResults');box.innerHTML='';
+ if(!q){box.innerHTML='<div class="empty">Digite o nome para pesquisar nos jogadores adicionados ao projeto.</div>';return}
+ const found=[];
+ state.steps.forEach((step,index)=>{
+  const op=Object.keys(step.obj||{})[0];if(!op||!op.toLowerCase().includes('player'))return;
+  const args=step.obj[op]||{};const name=String(args.name||step.desc||'');
+  if(name.toLocaleLowerCase('pt-BR').includes(q))found.push({index,name,club:args.club||'',role:args.role||'',rating:args.rating||''});
+ });
+ if(!found.length){box.innerHTML='<div class="empty">Nenhum jogador encontrado entre os jogadores já adicionados.</div>';return}
+ found.forEach(p=>{const row=document.createElement('div');row.className='item';const d=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;const sm=document.createElement('small');sm.textContent=[p.club,p.role,p.rating?'OVR '+p.rating:''].filter(Boolean).join(' • ');d.append(b,sm);const btn=document.createElement('button');btn.textContent='Localizar';btn.onclick=()=>{const el=$('playerList').children[p.index];if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid var(--accent)';setTimeout(()=>el.style.outline='',1800)}};row.append(d,btn);box.append(row)});
+}
+const archiveScript=document.createElement('script');
+archiveScript.src='https://cdn.jsdelivr.net/npm/libarchive.js@2.0.2/dist/worker-bundle.js';
+archiveScript.async=true;document.head.appendChild(archiveScript);
+$('extractAnyArchive').onclick=async()=>{
+ const file=$('anyArchiveFile').files[0];if(!file){alert('Escolha um arquivo primeiro.');return}
+ const ext=(file.name.split('.').pop()||'').toLowerCase();
+ const status=$('anyArchiveStatus'),list=$('anyArchiveFiles');list.innerHTML='';
+ if(ext==='zip'){
+  try{const files=await unzipLocal(file);files.forEach(f=>{const d=document.createElement('div');d.className='item';d.textContent=f.name+' • '+(f.data.length/1024).toFixed(1)+' KB';list.append(d)});status.textContent='ZIP aberto: '+files.length+' arquivo(s).';return}catch(e){status.textContent='Erro ao abrir ZIP: '+e.message;return}
+ }
+ status.textContent='Preparando extrator universal…';
+ try{
+  if(!window.Archive){await new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(window.Archive){clearInterval(t);resolve()}else if(++n>100){clearInterval(t);reject(new Error('Biblioteca de extração não carregou. Verifique a internet.'))}},100)})}
+  await window.Archive.init({workerUrl:'https://cdn.jsdelivr.net/npm/libarchive.js@2.0.2/dist/worker-bundle.js'});
+  const archive=await window.Archive.open(file);
+  const extracted=await archive.extractFiles();
+  const names=Object.keys(extracted||{});
+  names.forEach(name=>{const d=document.createElement('div');d.className='item';d.textContent=name;list.append(d)});
+  status.textContent='Extração concluída: '+names.length+' arquivo(s).';
+ }catch(e){status.textContent='Não foi possível extrair: '+e.message+'. Formato pode não ser suportado ou arquivo pode estar protegido.'}
+};
+
+initSkills();extraMode('coach');loadLocal();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "WSC Data Editor Pro",
+  "short_name": "WSC Editor",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071321",
+  "theme_color": "#071a2d",
+  "description": "Editor visual de projetos Data Pack para World Soccer Champs",
+  "icons": []
+}
