@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a2d">
+<meta name="theme-color" content="#071a2d"><link rel="manifest" href="manifest.webmanifest">
 <title>WSC Data Editor Pro</title>
 <style>
 :root{--bg:#071321;--panel:#10243a;--panel2:#142d47;--line:#25425f;--txt:#eef6ff;--muted:#9cb2c9;--blue:#2c8cff;--cyan:#32d4cf;--red:#ff647c}
@@ -17,7 +17,7 @@ h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 10px;font-size:16px}.section{mar
 @media(max-width:760px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;gap:5px;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav button{white-space:nowrap;width:auto;font-size:12px;padding:9px}main{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{padding:10px}.hero h1{font-size:21px}}
 </style></head>
 <body>
-<header><div><div class="brand">WSC <span>DATA EDITOR PRO</span></div><div class="sub">Site editor de Data Packs • Google Chrome</div></div><div class="actions" style="margin:0"><button id="saveBtn">Salvar</button><button class="primary" id="exportBtn">Exportar YAML</button></div></header>
+<header><div><div class="brand">WSC <span>DATA EDITOR PRO</span></div><div class="sub">SITE WEB • Editor visual de Data Packs • Google Chrome</div></div><div class="actions" style="margin:0"><button id="saveBtn">Salvar</button><button class="primary" id="exportBtn">Exportar YAML</button></div></header>
 <div class="layout">
 <nav id="nav">
 <button class="active" data-page="home">⌂ Início</button>
@@ -30,14 +30,15 @@ h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 10px;font-size:16px}.section{mar
 <button data-page="extras">✚ Extras</button>
 <button data-page="images">▧ Imagens</button>
 <button data-page="extract">📦 Extrair downloads</button>
+<button data-page="archive">🗂️ Editor de ZIP</button>
 <button data-page="output">⇩ Exportação</button>
 </nav>
 <main>
 <section id="home" class="page">
-<div class="hero"><h1>Crie e organize seu Data Pack.</h1><div class="muted">Monte clubes, elencos, campeonatos e regras usando formulários. O editor gera arquivos YAML para o fluxo do DataPackStudio.</div><div class="actions"><button class="primary" onclick="showPage('project')">Configurar projeto</button><button onclick="showPage('clubs')">Adicionar clube</button></div></div>
+<div class="hero"><h1>Crie seu próximo Data Pack.</h1><div class="muted">Monte clubes, elencos, campeonatos e regras. Importe ZIPs, preserve arquivos originais, edite arquivos de texto e exporte o pacote novamente.</div><div class="actions"><button class="primary" onclick="showPage('project')">Configurar projeto</button><button onclick="showPage('clubs')">Adicionar clube</button></div></div>
 <div class="stats"><div class="stat"><b id="nclubs">0</b><span>Clubes novos/alterados</span></div><div class="stat"><b id="nplayers">0</b><span>Jogadores</span></div><div class="stat"><b id="ncomps">0</b><span>Competições</span></div><div class="stat"><b id="nsteps">0</b><span>Etapas geradas</span></div></div>
 <div class="grid"><div class="card"><h3>Comece pelo projeto</h3><p class="muted">Defina ID, nome, autor, template e ponto de partida do pacote.</p><button onclick="showPage('project')">Abrir configurações</button></div><div class="card"><h3>Editor visual</h3><p class="muted">Adicione dados. Cada ação cria uma etapa YAML compatível com o formato documentado.</p><button onclick="showPage('clubs')">Abrir clubes</button></div></div>
-<div class="notice warning" style="margin-top:15px">Atenção: este site gera e organiza os arquivos do projeto. A validação oficial, o teste no jogo, o código de validação, a certificação e a publicação ainda precisam ser feitos pelo DataPackStudio/servidor oficial.</div>
+<div class="notice warning" style="margin-top:15px">Atenção: este app gera e organiza os arquivos do projeto. A validação oficial, o teste no jogo, o código de validação, a certificação e a publicação ainda precisam ser feitos pelo DataPackStudio/servidor oficial.</div>
 </section>
 <section id="project" class="page hidden"><h2>Configurações do Data Pack</h2><div class="grid">
 <div class="field"><label>ID registrado do pacote</label><input id="packid" value="meu-data-pack" placeholder="ex: brasil-ligas"></div>
@@ -95,6 +96,26 @@ h2{font-size:20px;margin:0 0 14px}h3{margin:0 0 10px;font-size:16px}.section{mar
 <div id="archiveStatus" class="notice section">Nenhum arquivo selecionado.</div>
 <div id="archiveFiles" class="list section"><div class="empty">Os arquivos extraídos aparecerão aqui.</div></div>
 </section>
+
+<section id="archive" class="page hidden">
+<h2>Editor completo de arquivos ZIP</h2>
+<div class="notice">Importe um Data Pack ZIP para trabalhar nos arquivos originais sem descartar arquivos que o editor não reconhece. Faça alterações e exporte um novo ZIP.</div>
+<div class="card section"><h3>1. Abrir Data Pack ou ZIP</h3>
+<div class="field"><label>Selecionar arquivo ZIP</label><input id="workspaceZip" type="file" accept=".zip,application/zip"></div>
+<div class="actions"><button class="primary" id="openWorkspaceZip">Abrir e extrair ZIP</button><button id="clearWorkspace">Limpar espaço de trabalho</button></div>
+<div id="workspaceStatus" class="muted" style="margin-top:10px">Nenhum ZIP aberto.</div></div>
+<div class="card section"><h3>2. Arquivos do pacote</h3>
+<div class="grid"><div class="field"><label>Adicionar arquivo do celular</label><input id="addWorkspaceFiles" type="file" multiple></div>
+<div class="field"><label>Criar arquivo de texto</label><input id="newWorkspaceName" placeholder="ex: config/arquivo.yaml"></div></div>
+<div class="actions"><button id="addWorkspaceFile">Adicionar arquivo(s)</button><button id="createWorkspaceFile">Criar arquivo vazio</button><button class="primary" id="exportWorkspaceZip">Exportar Data Pack ZIP</button></div>
+<div id="workspaceFileList" class="list" style="margin-top:14px"><div class="empty">Abra um ZIP para listar os arquivos.</div></div></div>
+<div class="card section"><h3>3. Visualizar e editar arquivo de texto</h3>
+<div class="field"><label>Arquivo selecionado</label><input id="workspaceSelectedName" readonly placeholder="Selecione um arquivo na lista"></div>
+<div class="field"><label>Conteúdo</label><textarea id="workspaceEditor" rows="14" placeholder="O conteúdo de arquivos de texto aparecerá aqui."></textarea></div>
+<div class="actions"><button class="primary" id="saveWorkspaceText">Salvar alterações no arquivo</button><button id="downloadWorkspaceSelected">Baixar arquivo selecionado</button></div>
+<div class="notice warning" style="margin-top:12px">Arquivos binários e imagens são preservados sem conversão. O editor de texto é destinado a arquivos textuais; não edite arquivos binários como se fossem texto.</div></div>
+</section>
+
 <section id="output" class="page hidden"><h2>Exportar projeto</h2><div class="notice warning">O arquivo gerado é um projeto-fonte para abrir no fluxo DataPackStudio. O site não tem acesso à conta/token do estúdio e não consegue certificar ou publicar diretamente.</div><div class="actions"><button class="primary" onclick="renderOutput()">Gerar prévia YAML</button><button onclick="downloadText('pack.yaml',packYaml())">Baixar pack.yaml</button><button onclick="downloadText('my-steps.yaml',stepsYaml())">Baixar my-steps.yaml</button><button onclick="downloadText('README.txt',readme())">Baixar instruções</button><button onclick="downloadProject()">Baixar projeto JSON</button></div><h3 style="margin-top:20px">pack.yaml</h3><pre class="code" id="packPreview"></pre><h3>my-steps.yaml</h3><pre class="code" id="stepsPreview"></pre><div class="section"><h3>Importar projeto salvo</h3><input type="file" id="importFile" accept=".json,application/json"><button onclick="importProject()">Importar JSON</button></div></section>
 </main></div>
 <script>
@@ -200,6 +221,65 @@ $('extractBtn').onclick=async()=>{
 $('downloadExtractedZip').onclick=()=>{if(extractedFiles.length)downloadBlob('arquivos-extraidos.zip',makeZip(extractedFiles))};
 $('clearExtracted').onclick=()=>{extractedFiles=[];$('archiveFile').value='';$('archiveStatus').textContent='Lista limpa.';renderExtracted()};
 function initSkills(){['shoot','pass','speed','tackle','gk','stamina','dirtiness'].forEach(k=>{$('skills').innerHTML+=`<div class="field"><label>${k}</label><input id="skill_${k}" type="number" min="1" max="99" placeholder="automático"></div>`})}
-initSkills();extraMode('coach');loadLocal();
 
+// Área de trabalho ZIP: preserva arquivos reconhecidos e desconhecidos.
+let workspaceFiles=[],workspaceSelected=-1;
+const textExt=/\.(txt|yaml|yml|json|xml|csv|ini|cfg|md|html|css|js|svg|webmanifest)$/i;
+function workspaceStatus(t){$('workspaceStatus').textContent=t}
+function safeFileName(n){return String(n||'').replace(/\\/g,'/').replace(/^\/+/,'').split('/').filter(x=>x&&x!=='.'&&x!=='..').join('/')}
+function clearWorkspaceEditor(){$('workspaceSelectedName').value='';$('workspaceEditor').value=''}
+function renderWorkspace(){
+ const box=$('workspaceFileList');box.innerHTML='';
+ if(!workspaceFiles.length){box.innerHTML='<div class="empty">Nenhum arquivo no espaço de trabalho.</div>';return}
+ workspaceFiles.forEach((f,i)=>{
+  const row=document.createElement('div');row.className='item';
+  const info=document.createElement('div');info.style.minWidth='0';
+  const name=document.createElement('b');name.textContent=f.name;
+  const meta=document.createElement('small');meta.textContent=(f.data.length/1024).toFixed(1)+' KB • '+(textExt.test(f.name)?'possível texto':'binário/arquivo especial');
+  info.append(name,meta);
+  const actions=document.createElement('div');actions.className='actions';actions.style.margin='0';
+  const edit=document.createElement('button');edit.textContent='Abrir';edit.onclick=()=>selectWorkspaceFile(i);
+  const rename=document.createElement('button');rename.textContent='Renomear';rename.onclick=()=>{let n=prompt('Novo caminho/nome do arquivo:',f.name);if(n){n=safeFileName(n);if(n){workspaceFiles[i].name=n;renderWorkspace()}}};
+  const del=document.createElement('button');del.textContent='Excluir';del.className='danger';del.onclick=()=>{if(confirm('Excluir '+f.name+'?')){workspaceFiles.splice(i,1);if(workspaceSelected===i)workspaceSelected=-1;else if(workspaceSelected>i)workspaceSelected--;renderWorkspace();clearWorkspaceEditor()}};
+  actions.append(edit,rename,del);row.append(info,actions);box.append(row);
+ });
+}
+function selectWorkspaceFile(i){
+ workspaceSelected=i;const f=workspaceFiles[i];$('workspaceSelectedName').value=f.name;
+ $('workspaceEditor').value=textExt.test(f.name)?new TextDecoder('utf-8',{fatal:false}).decode(f.data):'[Arquivo binário preservado. Não é editável como texto.]';
+}
+$('openWorkspaceZip').onclick=async()=>{
+ const f=$('workspaceZip').files[0];if(!f){alert('Selecione um ZIP.');return}
+ workspaceStatus('Extraindo '+f.name+'…');
+ try{const files=await unzipLocal(f);workspaceFiles=files.map(x=>({name:safeFileName(x.name),data:x.data})).filter(x=>x.name);workspaceSelected=-1;clearWorkspaceEditor();renderWorkspace();workspaceStatus('ZIP aberto: '+workspaceFiles.length+' arquivo(s).')}
+ catch(e){workspaceStatus('Falha ao abrir ZIP: '+e.message);alert('Não foi possível abrir o ZIP: '+e.message)}
+};
+$('clearWorkspace').onclick=()=>{if(confirm('Limpar todos os arquivos carregados?')){workspaceFiles=[];workspaceSelected=-1;clearWorkspaceEditor();renderWorkspace();workspaceStatus('Espaço de trabalho limpo.')}};
+$('addWorkspaceFile').onclick=async()=>{
+ const list=[...$('addWorkspaceFiles').files];if(!list.length){alert('Escolha um ou mais arquivos.');return}
+ for(const f of list)workspaceFiles.push({name:safeFileName(f.webkitRelativePath||f.name),data:new Uint8Array(await f.arrayBuffer())});
+ $('addWorkspaceFiles').value='';renderWorkspace();workspaceStatus(list.length+' arquivo(s) adicionado(s).');
+};
+$('createWorkspaceFile').onclick=()=>{
+ const n=safeFileName($('newWorkspaceName').value);if(!n){alert('Informe o nome/caminho do arquivo.');return}
+ if(workspaceFiles.some(f=>f.name===n)){alert('Já existe um arquivo com esse nome.');return}
+ workspaceFiles.push({name:n,data:new TextEncoder().encode('')});$('newWorkspaceName').value='';renderWorkspace();selectWorkspaceFile(workspaceFiles.length-1);
+};
+$('saveWorkspaceText').onclick=()=>{
+ if(workspaceSelected<0||!workspaceFiles[workspaceSelected]){alert('Selecione um arquivo primeiro.');return}
+ const f=workspaceFiles[workspaceSelected];if(!textExt.test(f.name)){alert('Este arquivo não é reconhecido como texto.');return}
+ f.data=new TextEncoder().encode($('workspaceEditor').value);renderWorkspace();workspaceStatus('Alterações salvas em '+f.name+'.');
+};
+$('downloadWorkspaceSelected').onclick=()=>{
+ if(workspaceSelected<0||!workspaceFiles[workspaceSelected]){alert('Selecione um arquivo.');return}
+ const f=workspaceFiles[workspaceSelected];downloadBlob(f.name,new Blob([f.data]));
+};
+$('exportWorkspaceZip').onclick=()=>{
+ if(!workspaceFiles.length){alert('Adicione ou abra arquivos antes de exportar.');return}
+ const seen=new Set();for(const f of workspaceFiles){if(seen.has(f.name)){alert('Há nomes duplicados: '+f.name);return}seen.add(f.name)}
+ downloadBlob('WSC-Data-Pack-editado.zip',makeZip(workspaceFiles));workspaceStatus('ZIP exportado com '+workspaceFiles.length+' arquivo(s).');
+};
+
+initSkills();extraMode('coach');loadLocal();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>

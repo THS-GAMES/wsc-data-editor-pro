@@ -1,13 +1,21 @@
-WSC DATA EDITOR PRO
+WSC DATA EDITOR PRO — SITE WEB
 
-APP WEB INSTALAVEL (PWA)
-1. Extraia o ZIP.
-2. Hospede a pasta em um site HTTPS para instalar como aplicativo, ou abra index.html para testar no navegador.
-3. No Android, abra o endereço hospedado no Chrome e use Adicionar à tela inicial/Instalar.
+PUBLICAR NO GITHUB PAGES
+1. Extraia este ZIP no celular.
+2. Envie os arquivos para a raiz do repositório GitHub.
+3. Em Settings > Pages, selecione a branch principal e a pasta /(root).
+4. Abra o endereço publicado no Google Chrome.
 
-O editor salva projetos no armazenamento local do navegador e exporta pack.yaml, my-steps.yaml e JSON do projeto.
-As imagens são baixadas individualmente nesta primeira versão.
+RECURSOS
+- Configurações de projeto e geração de YAML.
+- Editores visuais de clubes, jogadores, competições, etapas e transições.
+- Extras: técnicos, rivais, estádios, troféus e remoção de competição.
+- Adição de imagens PNG/WebP.
+- Importar/exportar projeto JSON.
+- Extração de ZIP e download de arquivos individuais.
+- Editor ZIP: importar, listar, adicionar, criar, renomear, excluir, editar texto e exportar ZIP.
+- Arquivos binários não editados são preservados.
 
-IMPORTANTE
-O DataPackStudio oficial usa seu servidor para construir e certificar os pacotes. Este app não tem integração oficial com esse servidor, não valida a semântica completa do jogo, não testa dentro do jogo e não publica pacotes. Use o DataPackStudio oficial para Check, Test in the game, Validate pack e Publish.
-Confira os argumentos e IDs no manual oficial antes de enviar.
+LIMITES
+Este é um editor independente, não oficial. A compatibilidade semântica de cada Data Pack precisa ser testada com a documentação e no jogo. O site não certifica, valida no servidor, testa dentro do jogo nem publica pacotes. Arquivos binários são preservados, mas não editados. O ZIP exportado usa método armazenado (sem compressão), ainda válido como ZIP.
+Faça backup do repositório antes de substituir os arquivos antigos.
